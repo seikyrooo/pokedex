@@ -1,41 +1,131 @@
+:root {
+    --red: #d32038;
+    --dark-red: #96142a;
+    --yellow: #ffcb05;
+    --blue: #2a75bb;
+    --line: #d5dcdc;
+    --muted: #5f6c72;
+    --side: max(1rem, (100vw - 76rem) / 2);
+}
+
 body {
-    font-family: Arial, sans-serif;
-    text-align: center;
-    background-color: #f8f9fa;
     margin: 0;
-    padding: 0;
+    background: #e9eeee;
+    color: #22303c;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.9rem;
+    padding: 0.7rem var(--side);
+    border-bottom: 5px solid var(--dark-red);
+    background: var(--red);
+    color: white;
+}
+
+/* Lensa biru di pojok Pokédex. */
+header::before {
+    content: "";
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 4px solid white;
+    border-radius: 50%;
+    outline: 2px solid var(--dark-red);
+    background: radial-gradient(circle at 34% 30%, #d4f1ff 14%, #35a3dc 17% 58%, #1f78ad 61%);
 }
 
 h1 {
-    margin-top: 20px;
-    font-size: 3em;
-    color: #ffcb05;
-    text-shadow: 2px 2px #2a75bb;
+    margin: 0;
+    color: var(--yellow);
+    font-size: 2rem;
+    text-shadow: 2px 2px var(--blue);
 }
 
-.container {
+#count {
+    margin: 0 0 0 auto;
+    font-size: 0.9rem;
+}
+
+#search {
+    flex: 0 1 18rem;
+    box-sizing: border-box;
+    padding: 0.55rem 0.75rem;
+    border: 2px solid var(--dark-red);
+    border-radius: 4px;
+    background: white;
+    font: inherit;
+    color: #22303c;
+}
+
+#search:focus-visible {
+    outline: 3px solid var(--yellow);
+}
+
+main {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-    gap: 15px;
-    padding: 20px;
-    max-width: 1200px;
-    margin: auto;
+    grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+    padding: 1.5rem var(--side);
 }
 
-.container div {
-    background-color: white;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    padding: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
+figure {
+    position: relative;
+    margin: 0 -1px -1px 0;
+    padding: 1.25rem 0.5rem 0.75rem;
+    border: 1px solid var(--line);
+    background: white;
+    text-align: center;
 }
 
-.container div:hover {
-    transform: scale(1.05);
+figure span {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
 }
 
-.container img {
-    width: 80px;
-    height: 80px;
+figure img {
+    display: block;
+    margin: 0 auto;
+    image-rendering: pixelated;
+}
+
+figcaption {
+    min-height: 1.2em;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+footer {
+    padding: 0 1rem 2rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+footer a {
+    color: inherit;
+}
+
+@media (max-width: 36rem) {
+    #search {
+        flex: 1 0 100%;
+    }
+}
+
+/* Melompat dua langkah, seperti ikon Pokémon di menu party. */
+@media (prefers-reduced-motion: no-preference) {
+    figure:hover img {
+        animation: hop 0.4s steps(2, jump-none) infinite alternate;
+    }
+}
+
+@keyframes hop {
+    to { transform: translateY(-4px); }
 }
